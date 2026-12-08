@@ -1,0 +1,52 @@
+[
+ {
+  "id": "v1",
+  "voice": "bm_george",
+  "speed": 0.95,
+  "text": "Every morning, London's workplaces open spotless."
+ },
+ {
+  "id": "v2",
+  "voice": "bm_george",
+  "speed": 0.95,
+  "text": "Someone made that happen."
+ },
+ {
+  "id": "v3",
+  "voice": "bm_george",
+  "speed": 0.95,
+  "text": "Key En-viro Solutions. London's commercial cleaning experts.",
+  "asr": "Key Enviro Solutions. London's commercial cleaning experts."
+ },
+ {
+  "id": "v4",
+  "voice": "bm_george",
+  "speed": 0.98,
+  "text": "Offices, retail, industrial sites and estates. Recycling, hygiene and pest control. One partner."
+ },
+ {
+  "id": "v5",
+  "voice": "bm_george",
+  "speed": 0.95,
+  "text": "Thirty years of expertise. Triple ISO certified. Award winning."
+ },
+ {
+  "id": "v6",
+  "voice": "bm_george",
+  "speed": 0.92,
+  "text": "Because responsibility isn't a cost. It's an advantage."
+ },
+ {
+  "id": "v7",
+  "voice": "bm_george",
+  "speed": 0.92,
+  "text": "And here, no one is just a cleaner."
+ },
+ {
+  "id": "v8",
+  "voice": "bm_george",
+  "speed": 0.95,
+  "text": "Key En-viro Solutions. Request a quote today.",
+  "asr": "Key Enviro Solutions. Request a quote today."
+ }
+]
