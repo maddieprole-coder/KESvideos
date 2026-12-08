@@ -3,44 +3,51 @@
   "id": "v1",
   "voice": "bm_george",
   "speed": 0.98,
-  "text": "Every morning, London's workplaces open spotless."
+  "text": "Every morning, London's workplaces open spotless.",
+  "lang": "en-gb"
  },
  {
   "id": "v2",
   "voice": "bm_george",
   "speed": 0.98,
-  "text": "Someone made that happen."
+  "text": "Someone made that happen.",
+  "lang": "en-gb"
  },
  {
   "id": "v3",
   "voice": "bm_george",
   "speed": 0.98,
   "text": "Key En-viro Solutions.",
-  "asr": "Key Enviro Solutions."
+  "asr": "Key Enviro Solutions.",
+  "lang": "en-gb"
  },
  {
   "id": "v4",
   "voice": "bm_george",
   "speed": 1.0,
-  "text": "Floors cleaned. Recycling sorted. Every washroom spotless."
+  "text": "Floors cleaned. Recycling sorted. Every washroom spotless.",
+  "lang": "en-gb"
  },
  {
   "id": "v5",
   "voice": "bm_george",
   "speed": 1.0,
-  "text": "Thirty years of expertise. Triple ISO certified."
+  "text": "Thirty years of expertise. Triple ISO certified.",
+  "lang": "en-gb"
  },
  {
   "id": "v6",
   "voice": "bm_george",
   "speed": 0.95,
-  "text": "And here, no one is just a cleaner."
+  "text": "And here, no one is just a cleaner.",
+  "lang": "en-gb"
  },
  {
   "id": "v7",
   "voice": "bm_george",
   "speed": 0.98,
   "text": "Key En-viro Solutions. Request a quote today.",
-  "asr": "Key Enviro Solutions. Request a quote today."
+  "asr": "Key Enviro Solutions. Request a quote today.",
+  "lang": "en-gb"
  }
 ]

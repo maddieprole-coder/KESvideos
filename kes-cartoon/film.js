@@ -12,16 +12,29 @@ const LID = { open0: 1.0, open1: 2.3, glide1: 3.3, close0: 26.4, close1: 27.3, s
 const wallH = t => t < 2.3 ? lerp(3.2, 0.5, eio(seg(t, 1.4, 2.3))) : lerp(0.5, 3.2, eio(seg(t, 26.9, 27.9)));
 
 // ---------- camera: translate and zoom only ----------
+// keys: [time, target, k (px per metre), z]; a target is a point or a function of time (follow a worker)
+const FOL = (i, dx = 0, dy = 0) => t => { const q = TEAM[i].r(t); return [q.x + dx, q.y + dy]; };
+const MID = t => { let x = 0, y = 0; for (const m of TEAM) { const q = m.r(t); x += q.x / 4; y += q.y / 4; } return [x, y]; };
+const TYPE = [11.0, 5.4];
 const CAMS = [
-  [0, 8.6, 6.4, 58], [2.2, 9.2, 7.0, 62], [3.2, 17.0, 12.8, 104], [5.4, 16.6, 10.4, 108], [7.2, 12.4, 8.2, 80], [10.0, 12.2, 8.2, 82],
-  [10.9, 11.6, 10.6, 118], [12.9, 11.2, 10.6, 120], [13.7, 14.4, 2.6, 110], [15.9, 14.4, 2.4, 116], [16.6, 10.6, 5.6, 76], [20.0, 10.6, 5.8, 80],
-  [20.9, 11.4, 8.6, 86], [24.6, 11.0, 8.8, 90], [26.0, 14.0, 6.6, 54], [28.6, 15.0, 6.6, 56], [30.4, 17.4, 6.8, 62],
+  [0, [8.6, 6.4], 58, 0], [2.2, [9.2, 7.0], 62, 0],
+  [3.0, FOL(1, 0, 0.2), 150, 0.9], [5.6, MID, 140, 0.9],
+  [7.1, TYPE, 86, 0], [9.9, TYPE, 88, 0],
+  [10.6, FOL(0, 0, 0), 170, 0.8], [11.5, FOL(0, 0, 0), 172, 0.8],
+  [12.0, [11.4, 11.0], 165, 0.9], [12.9, [11.0, 11.1], 168, 0.9],
+  [13.7, FOL(2, 0, 0), 160, 0.9], [15.9, [14.4, 1.9], 165, 0.9],
+  [16.6, TYPE, 84, 0], [20.0, TYPE, 86, 0],
+  [20.6, FOL(0, 0, 0), 165, 0.9], [21.2, FOL(0, 0, 0), 168, 0.9],
+  [21.8, FOL(3, 0, 0), 165, 0.9], [23.2, FOL(3, 0, 0), 168, 0.9],
+  [23.8, TYPE, 86, 0], [26.7, TYPE, 88, 0],
+  [27.5, [14.0, 6.6], 54, 0], [28.6, [15.0, 6.6], 56, 0], [30.4, [17.4, 6.8], 62, 0],
 ];
 export function camAt(t) {
   let i = 0; while (i < CAMS.length - 1 && t >= CAMS[i + 1][0]) i++;
   const a = CAMS[i], b = CAMS[Math.min(i + 1, CAMS.length - 1)];
   const k = b === a ? 1 : eio(seg(t, a[0], b[0]));
-  return { x: lerp(a[1], b[1], k), y: lerp(a[2], b[2], k), z: 0, k: lerp(a[3], b[3], k) };
+  const pa = typeof a[1] === 'function' ? a[1](t) : a[1], pb = typeof b[1] === 'function' ? b[1](t) : b[1];
+  return { x: lerp(pa[0], pb[0], k), y: lerp(pa[1], pb[1], k), z: lerp(a[3], b[3], k), k: lerp(a[2], b[2], k) };
 }
 
 // ---------- people: keyframed routes, sampled with interpolation ----------
@@ -78,8 +91,8 @@ const BINS = [[8.85, '#E2AE3A'], [9.65, '#6E9886'], [10.45, '#8E8A80']];
 // ---------- floor type ----------
 const PH = {
   name: { x: 10.2, y: 8.0, t0: 7.1, t1: 10.3, step: .1, scale: 0.8, lines: [[['K', 'La'], ['ey Enviro', 'L']], [['Solutions', 'L']]] },
-  nums: { x: 10.2, y: 8.0, t0: 16.4, t1: 20.6, scale: 0.8, lines: [[['30', 'na'], [' years', 'L']], [['ISO 14001 · 9001 · 45001', 'l']]] },
-  heart: { x: 10.2, y: 8.0, t0: 21.6, t1: 25.4, scale: 0.8, lines: [[['beating ', 'L'], ['heart', 'La']], [['of the business', 'l']]] },
+  nums: { x: 10.2, y: 8.0, t0: 16.4, t1: 20.6, step: .1, scale: 0.8, lines: [[['30', 'na'], [' years', 'L']], [['ISO 14001 · 9001 · 45001', 'l']]] },
+  heart: { x: 10.2, y: 8.0, t0: 23.3, t1: 26.9, step: .1, scale: 0.8, lines: [[['beating ', 'L'], ['heart', 'La']], [['of the business', 'l']]] },
   end: { x: 18.6, y: 12.4, t0: 26.3, t1: 99, scale: 0.85, lines: [[['Key Enviro Solutions', 'L']], [['01622 817 999', 'na']], [['keyenvirosolutions.co.uk', 'l']]] },
 };
 const LAY = {};
@@ -197,8 +210,8 @@ function furniture(g, t) {
   // washroom: a low near wall with a door, a sink counter, two cubicles
   B(12.85, 0, 0, 0.15, 3.2, 2.2, WALL);
   B(12.85, 3.2, 0, 0.95, 0.15, 0.8, WALL); B(14.8, 3.2, 0, 1.2, 0.15, 0.8, WALL);
-  B(13.0, 0.4, 0, 0.5, 2.0, 0.9, '#E9E4DA');
-  B(15.0, 0.0, 0, 1.0, 1.2, 1.9, '#D7DFD9'); B(15.0, 1.3, 0, 1.0, 1.2, 1.9, '#D7DFD9');
+  B(15.3, 0.2, 0, 0.5, 0.9, 0.9, '#E9E4DA');
+  B(13.0, 0.0, 0, 1.0, 1.2, 1.9, '#D7DFD9'); B(13.0, 1.3, 0, 1.0, 1.2, 1.9, '#D7DFD9');
   // desks, monitors, chairs; dust on the desk tops until D wipes them
   for (const d of DESKS) {
     B(d.x0, d.y0, 0, 1.4, 0.8, 0.74, WOOD);
