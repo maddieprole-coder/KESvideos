@@ -13,8 +13,9 @@ const wallH = t => t < 2.3 ? lerp(3.2, 0.5, eio(seg(t, 1.4, 2.3))) : lerp(0.5, 3
 
 // ---------- camera: translate and zoom only ----------
 const CAMS = [
-  [0, 8.6, 6.4, 50], [3.6, 9.0, 6.6, 55], [5.2, 13.8, 9.6, 64], [9.4, 13.4, 9.2, 68], [10.6, 10.6, 6.8, 58], [14.8, 10.4, 6.6, 60],
-  [16.0, 15.0, 6.8, 46], [20.0, 15.0, 6.8, 48], [21.0, 15.6, 8.8, 54], [24.8, 15.4, 8.6, 56], [26.2, 14.0, 6.6, 44], [28.6, 15.0, 6.6, 46], [30.4, 17.4, 6.8, 54],
+  [0, 8.6, 6.4, 58], [2.2, 9.2, 7.0, 62], [3.2, 17.0, 12.8, 104], [5.4, 16.6, 10.4, 108], [7.2, 12.4, 8.2, 80], [10.0, 12.2, 8.2, 82],
+  [10.9, 11.6, 10.6, 118], [12.9, 11.2, 10.6, 120], [13.7, 14.4, 2.6, 110], [15.9, 14.4, 2.4, 116], [16.6, 10.6, 5.6, 76], [20.0, 10.6, 5.8, 80],
+  [20.9, 11.4, 8.6, 86], [24.6, 11.0, 8.8, 90], [26.0, 14.0, 6.6, 54], [28.6, 15.0, 6.6, 56], [30.4, 17.4, 6.8, 62],
 ];
 export function camAt(t) {
   let i = 0; while (i < CAMS.length - 1 && t >= CAMS[i + 1][0]) i++;
@@ -44,10 +45,10 @@ const ent = (i, rest) => { const a = 5.5 + i * 0.9, b = 5.1 - i * 0.9, v = 10.6 
 // A mops a lane; B takes the bags to the recycling bins; C cleans the washroom; D wipes the desks.
 const A_KEYS = [[14.2, 12.5, 4.2], [18.53, 6.0, 4.2], [20.33, 6.0, 1.5]];
 const TEAM = [
-  { p: { h: 1.76, top: KES.blue, legs: KES.legs }, r: ent(0, A_KEYS), mop: [WORK, 20.33] },
-  { p: { h: 1.72, top: KES.blue, legs: KES.legs, hairLong: true }, r: ent(1, [[10.8, 12.6, 10.9], [11.2, 12.6, 10.9], [12.6, 10.0, 10.9], [13.0, 10.0, 10.9], [13.6, 10.0, 10.15]]), bag: [11.2, 12.6] },
-  { p: { h: 1.8, top: KES.blue, legs: KES.legs }, r: ent(2, [[14.45, 14.3, 1.6]]), mop: [14.45, 21.5] },
-  { p: { h: 1.7, top: KES.blue, legs: KES.legs, hairLong: true }, r: ent(3, [[11.7, 15.2, 8.45], [22.9, 1.8, 8.45]]), wipe: true },
+  { p: { h: 1.76, top: KES.blue, legs: KES.legs }, r: ent(0, A_KEYS), mop: [WORK, 20.33], done: 20.4 },
+  { p: { h: 1.72, top: KES.blue, legs: KES.legs, hairLong: true }, r: ent(1, [[10.8, 12.6, 10.9], [11.2, 12.6, 10.9], [12.1, 11.2, 10.9], [13.0, 11.2, 10.9], [13.6, 11.0, 10.15]]), bag: [11.2, 12.15], done: 12.75 },
+  { p: { h: 1.8, top: KES.blue, legs: KES.legs }, r: ent(2, [[14.45, 14.3, 1.6]]), mop: [14.45, 15.7], done: 15.75 },
+  { p: { h: 1.7, top: KES.blue, legs: KES.legs, hairLong: true }, r: ent(3, [[11.7, 15.2, 8.45], [22.9, 1.8, 8.45]]), wipe: true, done: 22.95 },
 ];
 // the day staff arrive and sit at the front row
 const SEAT_Y = 10.1;
@@ -76,9 +77,9 @@ const BINS = [[8.85, '#E2AE3A'], [9.65, '#6E9886'], [10.45, '#8E8A80']];
 
 // ---------- floor type ----------
 const PH = {
-  name: { x: 10.2, y: 8.0, t0: 7.1, t1: 10.6, step: .1, scale: 0.8, lines: [[['K', 'La'], ['ey Enviro', 'L']], [['Solutions', 'L']]] },
-  nums: { x: 18.2, y: 10.2, t0: 15.3, t1: 20.3, lines: [[['30', 'na'], [' years', 'L']], [['Triple ISO certified', 'l']], [['14001  ·  9001  ·  45001', 'en']]] },
-  heart: { x: 18.2, y: 10.0, t0: 21.7, t1: 25.3, scale: 0.9, lines: [[['beating ', 'L'], ['heart', 'La']], [['of the business', 'l']]] },
+  name: { x: 10.2, y: 8.0, t0: 7.1, t1: 10.3, step: .1, scale: 0.8, lines: [[['K', 'La'], ['ey Enviro', 'L']], [['Solutions', 'L']]] },
+  nums: { x: 10.2, y: 8.0, t0: 16.4, t1: 20.6, scale: 0.8, lines: [[['30', 'na'], [' years', 'L']], [['ISO 14001 · 9001 · 45001', 'l']]] },
+  heart: { x: 10.2, y: 8.0, t0: 21.6, t1: 25.4, scale: 0.8, lines: [[['beating ', 'L'], ['heart', 'La']], [['of the business', 'l']]] },
   end: { x: 18.6, y: 12.4, t0: 26.3, t1: 99, scale: 0.85, lines: [[['Key Enviro Solutions', 'L']], [['01622 817 999', 'na']], [['keyenvirosolutions.co.uk', 'l']]] },
 };
 const LAY = {};
@@ -154,7 +155,7 @@ function rulePaths(g, t) {
   if (entryA > 0) { const a = TEAM[0].r(t); pathLine(g, ahead([[17.6, 13.0], [17.6, 10.5], [12.5, 10.5]], a.x, a.y, 2.4), C.accent, 0.16, entryA * 0.9); }
   const P = [
     [A_PATH, TEAM[0], WORK, 20.33, 2.2],
-    [[[13.4, 10.5], [12.6, 10.9], [10.0, 10.9]], TEAM[1], WORK, 12.6, 2.6],
+    [[[13.4, 10.5], [12.6, 10.9], [11.2, 10.9]], TEAM[1], WORK, 12.1, 2.0],
     [[[14.3, 10.5], [14.3, 1.6]], TEAM[2], WORK, 14.45, 2.6],
     [[[15.2, 10.5], [15.2, 8.45], [1.8, 8.45]], TEAM[3], WORK, 22.9, 2.0],
   ];
@@ -211,8 +212,13 @@ function furniture(g, t) {
     B(cx - 0.25, cy + 0.17, 0.45, 0.5, 0.08, 0.38, CHAIR);
   }
   // recycling bins against the near-left wall; the bags by the door until B takes them
-  BINS.forEach(([x, c], i) => { B(x, 11.2, 0, 0.7, 0.6, 1.0, c); const open = ss(seg(t, 12.35, 12.55)) * (1 - ss(seg(t, 12.75, 12.95))); B(x - 0.02, 11.18, 1.0 + (i === 1 ? open * 0.12 : 0), 0.74, 0.64, 0.06, hex(mix(c, '#2A2E29', 0.25))); });
+  BINS.forEach(([x, c], i) => { B(x, 11.2, 0, 0.7, 0.6, 1.0, c); const open = ss(seg(t, 12.35, 12.55)) * (1 - ss(seg(t, 12.9, 13.1))); B(x - 0.02, 11.18, 1.0 + (i === 1 ? open * 0.12 : 0), 0.74, 0.64, 0.06, hex(mix(c, '#2A2E29', 0.25))); });
   if (t < 11.2) { B(11.95, 11.25, 0, 0.45, 0.45, 0.55, '#3A3E3B'); B(12.35, 11.4, 0, 0.42, 0.42, 0.5, '#454A46'); }
+  for (const [k, t0, c] of [[0, 12.15, '#3A3E3B'], [1, 12.3, '#454A46']]) {     // the toss: an arc into the open middle bin
+    const u = seg(t, t0, t0 + 0.45); if (u <= 0 || u >= 1) continue;
+    const x = lerp(11.0, 10.0, u), y = lerp(10.8, 11.5, u), z = lerp(0.9, 1.0, u) + Math.sin(Math.PI * u) * 1.3;
+    iso.box(x - 0.17, y - 0.17, z, 0.34, 0.34, 0.4, tri(c), { bias: 2 });
+  }
   // plants in the corners
   for (const [x, y] of [[0.6, 11.3], [15.4, 6.6]]) { iso.cyl(x, y, 0, 0.28, 0.45, tri('#C9B79A')); iso.sphere(x, y, 0.95, 0.5, tri(C.green), { hi: false }); }
 }
@@ -225,9 +231,11 @@ function person(t, m, i, pass) {
   const phase = q.dist / 0.72 * Math.PI;
   globalThis.__POS?.push({ i, k: m.sit && t >= m.sit ? 's' : 'w', x: q.x, y: q.y, a: 0 });
   if (m.sit && t >= m.sit) { iso.bill(q.x, q.y, 0, gg => drawSeated(gg, m.p), { bias: -0.05 }); return; }
-  iso.bill(q.x, q.y, 0, gg => {
+  const hopT = m.done ? seg(t, m.done, m.done + 0.5) : 0, cheer = m.done ? Math.sin(Math.PI * seg(t, m.done - 0.1, m.done + 0.9)) : 0;
+  const z = (q.moving ? 0.05 * Math.abs(Math.sin(phase)) : 0) + Math.sin(Math.PI * hopT) * 0.38;
+  iso.bill(q.x, q.y, z, gg => {
     const h = m.p.h;
-    drawPerson(gg, m.p, { walking: q.moving, phase });
+    drawPerson(gg, m.p, { walking: q.moving, phase, lift: cheer, caseUp: false });
     const mopping = m.mop && t >= m.mop[0] && t < m.mop[1];
     if (mopping) {      // mop: a stick from the hand and a head that swishes on the floor
       const sw = Math.sin(t * 7.0 + i) * 0.09 * h;
@@ -267,6 +275,28 @@ function lid(g, t) {
   if (rot < 0.3) { const P = (x, y, z) => { const q = M(x, y, z); return q; }; iso.boxNow(...P(10, 3, 3.5), 2.5, 2.0, 0.9, tri('#D2C6B2')); }
 }
 
+// ---------- fun: bursts drawn over everything ----------
+function star(g, x, y, r, col, a) { g.save(); g.globalAlpha = a; g.fillStyle = col; g.beginPath();
+  for (let i = 0; i < 8; i++) { const ang = i * Math.PI / 4, rr = i % 2 ? r * 0.32 : r; g.lineTo(x + Math.cos(ang) * rr, y + Math.sin(ang) * rr); } g.closePath(); g.fill(); g.restore(); }
+function burst(g, t, t0, x, y, z, n, size, col, kind = 'star', dur = 0.55) {
+  const u = seg(t, t0, t0 + dur); if (u <= 0 || u >= 1) return;
+  const [sx, sy] = iso.P(x, y, z), k = iso.cam.k, e = eo(u);
+  for (let i = 0; i < n; i++) {
+    const ang = i / n * TAU + hash(t0 * 13 + i) * 0.6, d = (0.25 + 0.55 * e) * size * k * (0.8 + 0.4 * hash(i + t0));
+    const px = sx + Math.cos(ang) * d, py = sy + Math.sin(ang) * d * 0.7 - e * 0.25 * size * k;
+    if (kind === 'star') star(g, px, py, 0.09 * size * k * (1 - u * 0.6), col, 1 - u);
+    else { g.save(); g.globalAlpha = (1 - u) * 0.8; g.fillStyle = col; g.beginPath(); g.arc(px, py, 0.07 * size * k * (0.6 + e), 0, TAU); g.fill(); g.restore(); }
+  }
+}
+const GLINTS = [[14.0, 0.8, 0.9], [15.4, 2.6, 1.4], [13.3, 1.4, 1.0], [15.8, 0.6, 1.6], [14.6, 2.9, 0.6]];
+function fun(g, t) {
+  for (const s of SCRAPS) burst(g, t, s.tc, s.x, s.y, 0.05, 5, 0.8, C.accent, 'dot', 0.4);
+  for (const d of DESKS) burst(g, t, deskClean(d), d.x0 + 0.7, d.y0 + 0.4, 0.8, 6, 1.0, '#D9CBB3', 'dot', 0.6);
+  GLINTS.forEach(([x, y, z], i) => { const t0 = 14.9 + i * 0.22, u = seg(t, t0, t0 + 0.5); if (u > 0 && u < 1) { const [sx, sy] = iso.P(x, y, z); star(g, sx, sy, 0.22 * iso.cam.k * Math.sin(Math.PI * u), C.accent, 1); } });
+  for (const m of TEAM) if (m.done) { const q = m.r(t); burst(g, t, m.done, q.x, q.y, 1.0, 9, 1.6, C.accent, 'star', 0.8); }
+  burst(g, t, 12.6, 10.0, 11.5, 1.1, 7, 1.0, C.accent, 'star', 0.6);       // bags land in the bin
+}
+
 // ---------- frame ----------
 export function render(g, t, Q) {
   iso.g = g; iso.cam = camAt(t);
@@ -284,6 +314,7 @@ export function render(g, t, Q) {
   STAFF.forEach((m, i) => person(t, m, 10 + i, 'out'));
   iso.flush();
   lid(g, t);
+  fun(g, t);
   if (LOGO && t >= 28.0) {
     const a = ss(seg(t, 28.0, 28.6)), lw = 230, lh = lw * LOGO.height / LOGO.width;
     g.save(); g.globalAlpha = a; g.drawImage(LOGO, W - 72 - lw, 64, lw, lh); g.restore();
@@ -312,8 +343,11 @@ export function events() {
   E(6.2, 'chime'); E(ENTER0, 'walk', { d: ENTER1 - ENTER0, n: 4 });
   E(WORK, 'walk', { d: 4.4, n: 4 });
   E(WORK, 'mop', { d: 10.3 }); E(14.45, 'mop', { d: 7.0, pan: 0.3 });
-  E(11.0, 'pick'); E(12.45, 'bin'); E(14.6, 'tap'); E(14.5, 'sweep', { d: 1.2 });
+  E(11.0, 'pick'); E(12.15, 'toss'); E(12.3, 'toss'); E(12.6, 'bin'); E(12.62, 'pop'); E(14.6, 'tap'); E(14.5, 'sweep', { d: 1.2 });
   for (const d of DESKS) E(deskClean(d), 'wipe');
+  for (const s of SCRAPS) E(s.tc, 'scrap');
+  for (const m of TEAM) E(m.done, 'hop');
+  GLINTS.forEach((_, i) => E(14.9 + i * 0.22, 'glint', { i }));
   E(20.6, 'chime'); E(18.0, 'walk', { d: 7.6, n: 2 }); E(26.1, 'sit'); E(26.15, 'sit');
   E(LID.close0 - 0.2, 'whoosh'); E(LID.shut, 'lid_shut'); E(26.9, 'walls');
   for (const k of Object.keys(PH)) LAY[k].forEach((c, i) => E(c.tc, 'char', { p: k, i, big: c.size >= 1.2, acc: c.col === C.accent }));

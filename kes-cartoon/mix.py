@@ -67,6 +67,13 @@ for e in ev('char'):
     p = PENTA[(e['i'] * 2) % len(PENTA)]
     n(e['t'], 'vibraphone', p, .9, .34 if e['big'] else .24, .15)
     if e['acc']: n(e['t'], 'glockenspiel', p, 1.0, .3, .2)
+# fun: a glockenspiel sparkle on every finished job and washroom glint, light claps on 2 and 4 while they work
+for e in ev('hop'):
+    for j, p in enumerate(['C6', 'F6', 'A6']): n(e['t'] + j * .07, 'glockenspiel', p, .8, .32, .25)
+for e in ev('glint'): n(e['t'], 'glockenspiel', ['A6', 'C7', 'F6', 'D7', 'G6'][e['i']], .6, .2, .3)
+n(12.6, 'glockenspiel', 'F6', .8, .3, -.2)
+t = 10.0 + BEAT
+while t < 24.6: n(t, 'claps', None, None, .14, -.15); t += 2 * BEAT
 S.ensure(sorted({x[1] for x in sc}))
 mus = S.render(sc, dur=DUR, master=False)
 mus = S.room(mus, size=.35, mix=.14)
@@ -98,6 +105,9 @@ for e in EV:
             for p in range(e['n']):
                 add(fx, step(.25), t + j * .38 + p * .09, .22, -.2 + .13 * p)
     elif ty == 'char': add(fx, click(1.4, .3), t, .12, .1)
+    elif ty == 'toss': add(fx, whoosh(.35, .4), t, .35, -.2)
+    elif ty == 'pop': add(fx, click(2.0, .5), t, .3, -.2)
+    elif ty == 'scrap': add(fx, click(2.6, .25), t, .1, -.1)
 
 mix = mus + fx * np.float32(.9) + np.stack([vo, vo], 1) * np.float32(.85)
 fade = np.ones(N, np.float32); fl = int(.6 * SR); fade[-fl:] = np.linspace(1, 0, fl)
