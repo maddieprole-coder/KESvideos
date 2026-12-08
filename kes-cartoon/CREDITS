@@ -1,0 +1,20 @@
+Key Enviro Solutions: "Before Nine" (promotional film)
+
+Client material
+- Key Enviro Solutions name, logo (logo.png), phone number, website and claims: from keyenvirosolutions.co.uk, used for the client's own promotion. The user is responsible for having the right to use them.
+
+Type
+- Newsreader, by Production Type, SIL Open Font License 1.1 (fonts/OFL-Newsreader.txt). Source: github.com/google/fonts/tree/main/ofl/newsreader
+
+Voice
+- Narration synthesised with Kokoro (kokoro-onnx), voice bm_george, Apache License 2.0.
+
+Music samples
+- Samples (CC0): VS Chamber Orchestra: Community Edition (Versilian Studios), Versilian Community Sample Library (Versilian Studios).
+  Instruments: upright piano, vibraphone, glockenspiel, pizzicato violins, pizzicato double bass, shaker.
+
+Sound effects
+- Synthesised procedurally in code (no third-party recordings).
+
+Picture
+- Drawn entirely in code (Canvas 2D, isometric engine from the Isometric People Scene style).
